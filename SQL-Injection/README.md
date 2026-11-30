@@ -204,7 +204,7 @@ $stmt->execute(['username' => $user_input]);
 - **PHP**: Eloquent, Doctrine
 - **Node.js**: Sequelize, TypeORM
 
-ORMs handle sanitization for you (mostly). Still validate inputs though!
+ORMs protect you because they generate parameterized queries under the hood, not because they "sanitize" input. Still validate inputs though!
 
 #### 3. Input Validation
 - Whitelist allowed characters

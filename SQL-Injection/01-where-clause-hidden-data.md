@@ -23,6 +23,13 @@ The impact here is that an attacker can manipulate the database query to bypass 
 
 Breaking down the payload `' OR 1=1--`: The single quote (`'`) at the start is used to force-close the string parameter in the original backend query. Next, `OR 1=1` is a boolean logic evaluation where `1=1` will always return **True** for every row of data. Finally, the double dash (`--`) is a comment indicator in SQL syntax. This makes the system treat any remaining validation queries to the right of our payload as a comment, completely ignoring them.
 
+## 🔑 Akar Masalah
+Parameter `category` dimasukkan langsung ke klausa `WHERE` tanpa parameterized query, jadi input user bisa mengubah logika query.
+
+## 🔍 Cara Mengenali
+Parameter di URL yang langsung dipakai sebagai filter data (`?category=...`, `?id=...`) adalah kandidat pertama untuk dicoba dengan tanda kutip (`'`) untuk melihat apakah muncul error atau perubahan perilaku.
+
 ## 💣 Payload
 ```text
 ' OR 1=1--
+```

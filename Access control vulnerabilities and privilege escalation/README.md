@@ -22,7 +22,8 @@ According to OWASP, **Broken Access Control** remains one of the most common and
 ## 🧰 Security Stack
 <p align="left">
   <img src="https://img.shields.io/badge/Web_Security-6f42c1?style=for-the-badge" alt="Web Security"/>
-  <img src="https://img.shields.io/badge/Broken_Access_Control-b91c1c?style=for-the-badge" alt="Broken Accessge/Privilege_Escalation-dc2626?style=for-the-badge"
+  <img src="https://img.shields.io/badge/Broken_Access_Control-b91c1c?style=for-the-badge" alt="Broken Access Control"/>
+  <img src="https://img.shields.io/badge/Privilege_Escalation-dc2626?style=for-the-badge" alt="Privilege Escalation"/>
   <img src="https://img.shields.io/badge/OWASP-000000?style=for-the-badge&logo=owasp&logoColor=white" alt="OWASP"/>
   <img src="https://img.shields.io/badge/Burp_Suite-ff6633?style=for-the-badge&logo=burpsuite&logoColor=white" alt="Burp Suite"/>
   <img src="https://img.shields.io/badge/OWASP_ZAP-00549e?style=for-the-badge&logo=owasp&logoColor=white" alt="OWASP ZAP"/>

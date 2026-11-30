@@ -14,13 +14,9 @@ To keep the experiments running smoothly, here's the gear I usually use to crush
 ## 📂 Directory Structure
 To keep things from getting messy, I've organized the notes based on the vulnerability categories. The structure looks a little something like this:
 
-- `SQL_Injection/`
-- `Cross-Site_Scripting_(XSS)/`
-- `Cross-Site_Request_Forgery_(CSRF)/`
-- `Server-Side_Request_Forgery_(SSRF)/`
-- `Authentication/`
-- `Directory_Traversal/`
-- `...and other fun vulnerabilities`
+- `SQL-Injection/`
+- `Access control vulnerabilities and privilege escalation/`
+- `...and more as I clear new categories`
 
 *Inside each folder, you'll find a Markdown file containing a brief explanation, the payloads I used, and the exact steps to get the flag and solve the lab.*
 
