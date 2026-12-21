@@ -1,48 +1,79 @@
-# 📝 Lab: SQL injection UNION attack, determining the number of columns returned by the query
+# Lab 07 — SQL Injection UNION Attack: Determining the Number of Columns
 
-- **Vulnerability:** SQL Injection.
-- **Difficulty:** PRACTITIONER.
-- **Objective:** Determine the exact number of columns returned by the original query.
+| Field | Details |
+|---|---|
+| Vulnerability | SQL injection |
+| Difficulty | Practitioner |
+| Objective | Determine the number of columns returned by the original query |
+| Injection point | The <code>category</code> query parameter |
 
----
+## Overview
 
-## 🛠️ Tools Used
-- Browser (FoxyProxy)
-- Burp Suite
+A UNION-based SQL injection requires the injected SELECT statement to return the same number of columns as the original query. This lab focuses on discovering that number.
 
----
+## Tools
 
-## 🐾 Steps to Reproduce
-1. Open the lab's main page, turn on the *FoxyProxy* extension, and click on any category (e.g., Gifts).
-2. Open **Burp Suite -> Proxy -> HTTP History**, find the request, and press `Ctrl+R` to send it to **Repeater**.
-3. In Repeater, look at the request: `GET /filter?category=Gifts HTTP/2`. The `category` parameter is our vulnerable injection point.
-4. First, we can try to find the column count using the `ORDER BY` method. If you inject `GET /filter?category=Gifts'+ORDER+BY+1--` and get a **500 Internal Server Error**, try changing the `+` (space) into `%20` encoding like this: `'%20ORDER%20BY%201--`. 
-   *(Honestly, you can just skip the `ORDER BY` part entirely if you want to jump straight to the `UNION` method! 😂)*
-5. Let's use the `UNION SELECT NULL` approach. The trick is to inject `NULL` values and keep adding them one by one until the server stops throwing errors and returns a normal **200 OK**. 
-   We test 1 column (`NULL`), then 2 columns (`NULL,NULL`), and finally hit the jackpot with 3 columns:
-   `GET /filter?category=Gifts'%20UNION%20SELECT%20NULL,NULL,NULL--`
-6. Boom! The server responds with `200 OK`, and the **Lab Solved** banner will appear.
+- Browser with FoxyProxy
+- Burp Suite Community Edition
+- Repeater
 
-<img width="1917" height="911" alt="Screenshot 2026-09-16 233039" src="https://github.com/user-attachments/assets/47bedada-62db-4266-8bf8-dc43864822b1" />
+## Procedure
 
----
+1. Open the lab and select a category.
+2. Capture the request and send it to Repeater.
+3. Locate the <code>category</code> parameter.
+4. Test column positions incrementally with <code>ORDER BY</code>. An error at a position indicates that the requested ordinal is not available.
+5. Alternatively, test UNION SELECT statements with an increasing number of NULL values.
+6. In this lab, the successful UNION query contains three columns.
+7. Confirm that the Academy displays **Lab Solved**.
 
-## 🎯 Impact
-Determining the exact number of columns is the critical first step in performing a successful UNION-based SQL injection. Once an attacker successfully maps out the column count, they can easily proceed to dump sensitive data from other tables in the database, leading to massive data breaches and system compromise.
+## Lab Payloads
 
----
+Example <code>ORDER BY</code> checks:
 
-## 💣 Payload
-```sql
--- Alternative 1: Testing with ORDER BY (using %20 for spaces)
+~~~text
 '%20ORDER%20BY%201--
 '%20ORDER%20BY%202--
 '%20ORDER%20BY%203--
+~~~
 
--- Alternative 2: Testing with UNION SELECT NULL
+Alternative UNION checks:
+
+~~~sql
 '%20UNION%20SELECT%20NULL--
 '%20UNION%20SELECT%20NULL,NULL--
 '%20UNION%20SELECT%20NULL,NULL,NULL--
-```
-## 🔗 Reference:
-For more powerful payloads, check out the [PortSwigger SQLi Cheat Sheet.](https://portswigger.net/web-security/sql-injection/cheat-sheet)
+~~~
+
+The examples use URL-encoded spaces. Comment syntax and URL encoding may need adjustment for the database and request context.
+
+## Why It Works
+
+An <code>ORDER BY</code> clause that references a non-existent output column can cause a database error. A UNION query is accepted only when both SELECT statements return a compatible number of columns.
+
+The two methods provide different signals:
+
+- <code>ORDER BY</code>: an invalid ordinal can produce an error.
+- <code>UNION SELECT</code>: the query becomes compatible when the number of output columns matches.
+
+## Security Impact
+
+Column-count discovery is a diagnostic step in a UNION-based SQL injection chain. It does not independently establish data disclosure, but it can enable further testing if the injection point is not fixed.
+
+## Root Cause and Remediation
+
+The underlying issue is unsafe SQL construction using untrusted input. Parameterize values and ensure that user input cannot alter SQL syntax.
+
+## Evidence
+
+<img width="1917" height="911" alt="PortSwigger lab completion screenshot" src="https://github.com/user-attachments/assets/47bedada-62db-4266-8bf8-dc43864822b1" />
+
+## Key Takeaways
+
+- UNION requires matching column counts.
+- NULL values are useful for compatibility checks because they can be converted to many data types.
+- Error differences should be compared with a normal baseline.
+
+## Reference
+
+[PortSwigger SQL injection cheat sheet](https://portswigger.net/web-security/sql-injection/cheat-sheet)
